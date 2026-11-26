@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title><%= title %></title></head>
+<body>
+  <nav>
+    <a href="/">Home</a> | <a href="/about">About</a> | <a href="/contact">Contact</a>
+  </nav>
+  <h1><%= title %></h1>
+
+  <h3>Post a Message:</h3>
+  <form action="/add-message" method="POST">
+    <input type="text" name="message" placeholder="Write something..." required>
+    <button type="submit">Post</button>
+  </form>
+
+  <h3>Messages:</h3>
+  <ul>
+    <% messages.forEach(msg => { %>
+      <li><%= msg %></li>
+    <% }) %>
+  </ul>
+</body>
+</html>

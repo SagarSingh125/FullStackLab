@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Store (Client-Side Rendering)</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 30px auto; padding: 0 15px; }
+    form { background: #f4f4f4; padding: 15px; border-radius: 6px; margin-bottom: 25px; }
+    input { padding: 8px; margin: 5px 5px 5px 0; }
+    button { padding: 8px 15px; background: #007bff; color: white; border: none; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    .product-card { border: 1px solid #ddd; padding: 12px; margin-bottom: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+
+  <h1>Product Catalog</h1>
+
+  <!-- Form to Add a New Product -->
+  <form id="productForm">
+    <h3>Add New Product</h3>
+    <input type="text" id="name" placeholder="Product Name" required>
+    <input type="number" id="price" placeholder="Price (₹)" step="0.01" required>
+    <input type="number" id="rating" placeholder="Rating (1-5)" step="0.1" min="1" max="5" required>
+    <button type="submit">Add Product</button>
+  </form>
+
+  <!-- Container where JavaScript dynamically renders products -->
+  <h2>All Products</h2>
+  <div id="productList">Loading products...</div>
+
+  <script>
+    const productList = document.getElementById('productList');
+    const productForm = document.getElementById('productForm');
+
+    // 1. Fetch products from API and render them on the client side
+    async function loadProducts() {
+      const response = await fetch('/api/products');
+      const products = await response.json();
+
+      productList.innerHTML = ''; // Clear current list
+
+      products.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <strong>ID #${product.id}: ${product.name}</strong><br>
+          Price: ₹${product.price} | Rating: ⭐ ${product.rating} / 5
+        `;
+        productList.appendChild(card);
+      });
+    }
+
+    // 2. Handle form submit via fetch() POST without page reload
+    productForm.addEventListener('submit', async (e) => {
+      e.preventDefault(); // Prevent default page reload
+
+      const newProduct = {
+        name: document.getElementById('name').value,
+        price: document.getElementById('price').value,
+        rating: document.getElementById('rating').value
+      };
+
+      const response = await fetch('/api/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newProduct)
+      });
+
+      if (response.ok) {
+        productForm.reset(); // Clear form inputs
+        loadProducts();      // Re-render product list dynamically
+      }
+    });
+
+    // Initial load when page opens
+    loadProducts();
+  </script>
+
+</body>
+</html>

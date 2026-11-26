@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Finder</title>
+    <link rel="stylesheet" href="Program_7.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>🎓 University Finder</h1>
+
+        <p class="subtitle">Enter a country name to find universities</p>
+
+        <div class="search-bar">
+            <div class="autocomplete-wrapper">
+                <input
+                    type="text"
+                    id="country"
+                    placeholder="Enter country name (e.g. India)"
+                    autocomplete="off"
+                    oninput="showSuggestions()"
+                >
+                <ul id="suggestions" class="suggestions-list"></ul>
+            </div>
+
+            <button onclick="searchUniversity()">
+                Search
+            </button>
+
+            <!-- Hidden until a country is searched -->
+            <select id="stateSelect" onchange="filterByState()" style="display: none;">
+                <option value="">All States / Provinces</option>
+            </select>
+        </div>
+
+        <h3 id="message"></h3>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script src="Program_7.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake and Ladder Game</title>
+    <link rel="stylesheet" href="Program_5.css">
+</head>
+<body>
+
+    <div class="game-wrapper">
+        <h1>🐍 Snake and Ladder 🪜</h1>
+
+        <!-- Mode Selector Buttons -->
+        <div class="mode-selector">
+            <button id="aiModeBtn" class="mode-btn active" onclick="setMode('ai')">🤖 Human vs AI</button>
+            <button id="pvpModeBtn" class="mode-btn" onclick="setMode('pvp')">👥 Human vs Human</button>
+        </div>
+
+        <p id="turnText" class="turn-banner">🔵 Player 1's Turn</p>
+
+        <div id="board" class="board"></div>
+
+        <div class="dice-area">
+            <div id="diceBox" class="dice-box">🎲</div>
+            <p id="statusLog" class="status-log">Click "Roll Dice" to start!</p>
+        </div>
+
+        <div class="controls">
+            <button id="rollBtn" class="btn btn-roll" onclick="rollDice()">🎲 Roll Dice</button>
+            <button id="resetBtn" class="btn btn-reset" onclick="resetGame()">🔄 Reset Game</button>
+        </div>
+    </div>
+
+    <script src="Program_5.js"></script>
+</body>
+</html>

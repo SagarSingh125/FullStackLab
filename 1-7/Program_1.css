@@ -1,0 +1,36 @@
+body {
+    margin: 0;
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circle1 {
+    width: 60px;
+    height: 60px;
+    background-color: rgb(0, 255, 128);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.circle2 {
+    width: 40px;
+    height: 40px;
+    background-color: rgb(0, 255, 247);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circle3 {
+    width: 20px;
+    height: 20px;
+    background-color: rgb(255, 0, 242);
+    border-radius: 50%;
+}

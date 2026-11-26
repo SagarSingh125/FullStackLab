@@ -1,0 +1,170 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: lightblue;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+.container {
+    background-color: white;
+    width: 440px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    text-align: center;
+}
+
+h1 {
+    color: darkblue;
+    margin: 0 0 5px 0;
+    font-size: 26px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 13px;
+    margin: 0 0 20px 0;
+}
+
+.input-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+input[type="text"] {
+    padding: 10px 14px;
+    flex: 1;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: darkblue;
+}
+
+/* Dynamic Button Theme */
+button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Add Task Button + Light Green Hover */
+.add-btn {
+    background-color: #f0f0f0;
+    color: #222;
+    padding: 10px 16px;
+}
+
+.add-btn:hover {
+    background-color: #90ee90;
+    color: #0b3d0b;
+}
+
+/* Reset Button */
+.reset-btn {
+    background-color: #ffe5b4;
+    color: #7a3e00;
+    padding: 10px 14px;
+}
+
+.reset-btn:hover {
+    background-color: #ff9f43;
+    color: white;
+}
+
+/* Scrollable Task List (Max 4 tasks visible) */
+ul {
+    padding: 0;
+    margin: 15px 0 0 0;
+    max-height: 225px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+ul::-webkit-scrollbar {
+    width: 6px;
+}
+
+ul::-webkit-scrollbar-thumb {
+    background-color: #bbb;
+    border-radius: 10px;
+}
+
+li {
+    list-style: none;
+    background-color: #e6e6e6;
+    padding: 10px 12px;
+    margin-top: 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+li:first-child {
+    margin-top: 0;
+}
+
+input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.task-text {
+    flex: 1;
+    text-align: left;
+    margin-left: 6px;
+    word-break: break-word;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+/* Light Blue Up Button */
+.move-up {
+    background-color: #add8e6;
+    color: #003366;
+    padding: 6px 10px;
+}
+
+/* Light Pink Down Button */
+.move-down {
+    background-color: #ffb6c1;
+    color: #660022;
+    padding: 6px 10px;
+}
+
+/* Dynamic Delete Button */
+.delete {
+    background-color: #e63946;
+    color: white;
+    padding: 6px 12px;
+}
+
+.delete:hover {
+    background-color: #c92a37;
+}
